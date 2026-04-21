@@ -152,3 +152,4 @@ en ligne en 10 secondes.
 ## Licence
 
 Projet académique — libre d'utilisation à des fins pédagogiques.
+# Bulletin_XML
