@@ -1,0 +1,13 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Éditeurs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Environnements / secrets (au cas où)
+.env
+.env.local

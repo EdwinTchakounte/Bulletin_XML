@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulletin Scolaire (Primaire) — Saisie</title>
+    <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+    <header class="app-header">
+        <div class="brand">
+            <div class="logo">B</div>
+            <div>
+                <h1>Bulletin Scolaire — Primaire</h1>
+                <p class="tagline">Saisie · Génération XML · Aperçu dynamique</p>
+            </div>
+        </div>
+        <nav class="nav-steps">
+            <span class="step active">1. Saisie</span>
+            <span class="step">2. Aperçu</span>
+            <span class="step">3. Export PDF</span>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="card">
+            <h2>Informations de l'élève</h2>
+            <form id="bulletinForm" novalidate>
+                <div class="grid grid-3">
+                    <div class="field">
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" placeholder="NGUEMO" required />
+                    </div>
+                    <div class="field">
+                        <label for="prenom">Prénom</label>
+                        <input type="text" id="prenom" name="prenom" placeholder="Aïcha" required />
+                    </div>
+                    <div class="field">
+                        <label for="matricule">Matricule</label>
+                        <input type="text" id="matricule" name="matricule" placeholder="EP-2025-001" required />
+                    </div>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="field">
+                        <label for="classe">Classe</label>
+                        <select id="classe" name="classe">
+                            <option value="">— Choisir —</option>
+                            <option value="CP">CP</option>
+                            <option value="CE1">CE1</option>
+                            <option value="CE2">CE2</option>
+                            <option value="CM1">CM1</option>
+                            <option value="CM2" selected>CM2</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="enseignant">Enseignant(e)</label>
+                        <input type="text" id="enseignant" name="enseignant" placeholder="Mme DJOUMESSI" />
+                    </div>
+                    <div class="field">
+                        <label for="etablissement">École</label>
+                        <input type="text" id="etablissement" name="etablissement" placeholder="École Primaire …" />
+                    </div>
+                </div>
+
+                <div class="grid grid-3">
+                    <div class="field">
+                        <label for="trimestre">Trimestre</label>
+                        <select id="trimestre" name="trimestre">
+                            <option value="1er Trimestre">1er Trimestre</option>
+                            <option value="2ème Trimestre" selected>2ème Trimestre</option>
+                            <option value="3ème Trimestre">3ème Trimestre</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="annee">Année scolaire</label>
+                        <input type="text" id="annee" name="annee" placeholder="2025-2026" value="2025-2026" />
+                    </div>
+                    <div class="field"></div>
+                </div>
+
+                <h2 class="section-title">Disciplines</h2>
+                <p class="help-text">Cliquez sur un bouton rapide pour ajouter une discipline (son domaine est attribué automatiquement), ou ajoutez-en une manuellement en choisissant le domaine. La note est sur 20.</p>
+
+                <div class="quick-add" id="quickAdd">
+                    <!-- Les boutons rapides sont injectés par script.js -->
+                </div>
+
+                <div id="matieresList" class="matieres-list">
+                    <!-- Les matières sont injectées ici -->
+                </div>
+
+                <button type="button" id="addMatiere" class="btn btn-secondary">
+                    + Ajouter une matière personnalisée
+                </button>
+
+                <h2 class="section-title">Vie scolaire (facultatif)</h2>
+                <div class="grid grid-3">
+                    <div class="field">
+                        <label for="absences">Absences (demi-journées)</label>
+                        <input type="number" id="absences" name="absences" min="0" value="0" />
+                    </div>
+                    <div class="field">
+                        <label for="retards">Retards</label>
+                        <input type="number" id="retards" name="retards" min="0" value="0" />
+                    </div>
+                    <div class="field">
+                        <label for="conduite">Conduite</label>
+                        <select id="conduite" name="conduite">
+                            <option value="">—</option>
+                            <option value="Très bonne">Très bonne</option>
+                            <option value="Bonne">Bonne</option>
+                            <option value="Satisfaisante">Satisfaisante</option>
+                            <option value="À améliorer">À améliorer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <h2 class="section-title">Appréciation générale (facultatif)</h2>
+                <div class="field">
+                    <label for="appreciation">Mot de l'enseignant(e)</label>
+                    <textarea id="appreciation" name="appreciation" rows="3"
+                              placeholder="Ex. Élève sérieuse et attentive, continue ainsi !"></textarea>
+                </div>
+
+                <div class="actions">
+                    <button type="submit" class="btn btn-primary">
+                        Générer le bulletin
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="loadExampleBtn">
+                        Charger l'exemple
+                    </button>
+                    <button type="reset" class="btn btn-ghost" id="resetBtn">
+                        Réinitialiser
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="card info-card">
+            <h3>Comment ça marche ?</h3>
+            <ol>
+                <li>Remplissez les informations de l'élève.</li>
+                <li>Ajoutez les disciplines via les boutons rapides ou manuellement.</li>
+                <li>Complétez la vie scolaire et l'appréciation.</li>
+                <li>Cliquez sur <strong>Générer le bulletin</strong>.</li>
+                <li>Le XML est produit et transformé via XSLT.</li>
+            </ol>
+            <h3>Mentions (primaire)</h3>
+            <ul class="mention-legend">
+                <li><span class="dot red"></span> &lt; 10 : Doit fournir plus d'efforts</li>
+                <li><span class="dot orange"></span> 10 – 12 : Passable</li>
+                <li><span class="dot yellow"></span> 12 – 14 : Encouragements</li>
+                <li><span class="dot green"></span> 14 – 16 : Tableau d'honneur</li>
+                <li><span class="dot blue"></span> ≥ 16 : Félicitations du conseil</li>
+            </ul>
+        </aside>
+    </main>
+
+    <footer class="app-footer">
+        <p>© TCHAMBA TCHAKOUNTE EDWIN — XML · DTD · XSLT · HTML · CSS · JavaScript</p>
+    </footer>
+
+    <script src="scripts/script.js"></script>
+</body>
+</html>

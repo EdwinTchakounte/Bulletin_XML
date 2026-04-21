@@ -1,0 +1,46 @@
+<!--
+    DTD du Bulletin Scolaire — Primaire
+    Structure attendue :
+      bulletin
+      ├── etudiant      (nom, prenom, matricule, classe?, enseignant?)
+      ├── periode       (trimestre, annee)
+      ├── matieres      (au moins une matiere+ ; chaque matière a un @domaine)
+      │   └── matiere   (intitule, note, coefficient) @domaine
+      ├── vie_scolaire? (absences, retards, conduite?)
+      └── appreciation? (texte libre de l'enseignant)
+-->
+
+<!ELEMENT bulletin (etudiant, periode, matieres, vie_scolaire?, appreciation?)>
+<!ATTLIST bulletin
+    etablissement CDATA #IMPLIED>
+
+<!-- Étudiant -->
+<!ELEMENT etudiant (nom, prenom, matricule, classe?, enseignant?)>
+<!ELEMENT nom        (#PCDATA)>
+<!ELEMENT prenom     (#PCDATA)>
+<!ELEMENT matricule  (#PCDATA)>
+<!ELEMENT classe     (#PCDATA)>
+<!ELEMENT enseignant (#PCDATA)>
+
+<!-- Période -->
+<!ELEMENT periode   (trimestre, annee)>
+<!ELEMENT trimestre (#PCDATA)>
+<!ELEMENT annee     (#PCDATA)>
+
+<!-- Matières (chaque matiere est classée dans un domaine) -->
+<!ELEMENT matieres    (matiere+)>
+<!ELEMENT matiere     (intitule, note, coefficient)>
+<!ATTLIST matiere
+    domaine CDATA #REQUIRED>
+<!ELEMENT intitule    (#PCDATA)>
+<!ELEMENT note        (#PCDATA)>
+<!ELEMENT coefficient (#PCDATA)>
+
+<!-- Vie scolaire -->
+<!ELEMENT vie_scolaire (absences, retards, conduite?)>
+<!ELEMENT absences     (#PCDATA)>
+<!ELEMENT retards      (#PCDATA)>
+<!ELEMENT conduite     (#PCDATA)>
+
+<!-- Appréciation générale -->
+<!ELEMENT appreciation (#PCDATA)>

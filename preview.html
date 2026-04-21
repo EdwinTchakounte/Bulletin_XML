@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bulletin de Notes — Aperçu</title>
+    <link rel="stylesheet" href="styles/style.css" />
+    <!-- Librairie html2pdf pour l'export PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <header class="app-header no-print">
+        <div class="brand">
+            <div class="logo">B</div>
+            <div>
+                <h1>Bulletin Scolaire</h1>
+                <p class="tagline">Aperçu du bulletin généré</p>
+            </div>
+        </div>
+        <nav class="nav-steps">
+            <span class="step">1. Saisie</span>
+            <span class="step active">2. Aperçu</span>
+            <span class="step">3. Export PDF</span>
+        </nav>
+    </header>
+
+    <main class="container preview-container">
+        <div class="toolbar no-print">
+            <a href="index.html" class="btn btn-ghost">← Retour à la saisie</a>
+            <div class="toolbar-right">
+                <button id="downloadXmlBtn" class="btn btn-secondary" type="button">
+                    Télécharger le XML
+                </button>
+                <button id="downloadPdfBtn" class="btn btn-primary" type="button">
+                    Télécharger en PDF
+                </button>
+            </div>
+        </div>
+
+        <!-- Le résultat de la transformation XSLT est injecté ici -->
+        <section id="bulletinRender" class="bulletin-render">
+            <p class="loading">Chargement du bulletin…</p>
+        </section>
+
+        <details class="xml-source no-print">
+            <summary>Voir le XML généré</summary>
+            <pre id="xmlSource"></pre>
+        </details>
+    </main>
+
+    <footer class="app-footer no-print">
+        <p>© TCHAMBA TCHAKOUNTE EDWIN — XML · DTD · XSLT · HTML · CSS · JavaScript</p>
+    </footer>
+
+    <script src="scripts/script.js"></script>
+</body>
+</html>

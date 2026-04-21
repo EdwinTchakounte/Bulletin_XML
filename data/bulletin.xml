@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE bulletin SYSTEM "bulletin.dtd">
+<?xml-stylesheet type="text/xsl" href="../transform/bulletin.xsl"?>
+<bulletin etablissement="École Primaire Les Cerisiers">
+    <etudiant>
+        <nom>NGUEMO</nom>
+        <prenom>Aïcha</prenom>
+        <matricule>EP-2025-042</matricule>
+        <classe>CM2</classe>
+        <enseignant>Mme DJOUMESSI Marlyse</enseignant>
+    </etudiant>
+    <periode>
+        <trimestre>2ème Trimestre</trimestre>
+        <annee>2025-2026</annee>
+    </periode>
+    <matieres>
+        <matiere domaine="Langue française">
+            <intitule>Français</intitule>
+            <note>15</note>
+            <coefficient>4</coefficient>
+        </matiere>
+        <matiere domaine="Mathématiques">
+            <intitule>Mathématiques</intitule>
+            <note>14</note>
+            <coefficient>4</coefficient>
+        </matiere>
+        <matiere domaine="Découverte du monde">
+            <intitule>Éveil / Sciences</intitule>
+            <note>13.5</note>
+            <coefficient>2</coefficient>
+        </matiere>
+        <matiere domaine="Découverte du monde">
+            <intitule>Histoire-Géographie</intitule>
+            <note>12</note>
+            <coefficient>2</coefficient>
+        </matiere>
+        <matiere domaine="Découverte du monde">
+            <intitule>Éducation Civique et Morale</intitule>
+            <note>17</note>
+            <coefficient>1</coefficient>
+        </matiere>
+        <matiere domaine="Langue vivante">
+            <intitule>Anglais</intitule>
+            <note>16</note>
+            <coefficient>2</coefficient>
+        </matiere>
+        <matiere domaine="Éducation physique et artistique">
+            <intitule>EPS</intitule>
+            <note>15</note>
+            <coefficient>1</coefficient>
+        </matiere>
+        <matiere domaine="Éducation physique et artistique">
+            <intitule>Arts Plastiques</intitule>
+            <note>14</note>
+            <coefficient>1</coefficient>
+        </matiere>
+        <matiere domaine="Éducation physique et artistique">
+            <intitule>Musique</intitule>
+            <note>13</note>
+            <coefficient>1</coefficient>
+        </matiere>
+    </matieres>
+    <vie_scolaire>
+        <absences>2</absences>
+        <retards>1</retards>
+        <conduite>Très bonne</conduite>
+    </vie_scolaire>
+    <appreciation>Élève sérieuse et attentive. Progrès visibles en mathématiques et en lecture. Encouragements pour le trimestre à venir.</appreciation>
+</bulletin>
